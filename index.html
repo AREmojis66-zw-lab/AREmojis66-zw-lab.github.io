@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <meta name="description" content="JCode Studios — ideas become Android apps. Meet Tadiwanashe Nyamunderi and explore upcoming projects.">
+  <title>JCode Studios — Android apps, made with purpose</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231f;
+      --muted: #64716c;
+      --paper: #f5f4ef;
+      --white: #fffefa;
+      --line: #e4e6df;
+      --green: #b7f36b;
+      --deep-green: #285d46;
+      --serif: Georgia, "Times New Roman", serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    a { color: inherit; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; gap: 11px; align-items: center; font-size: 15px; font-weight: 750; letter-spacing: -.04em; text-decoration: none; }
+    .brand-mark { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: var(--ink); color: var(--green); font-size: 15px; }
+    nav { display: flex; align-items: center; gap: 31px; font-size: 13px; font-weight: 600; }
+    nav a { text-decoration: none; color: #48554f; }
+    nav a:hover, nav a:focus-visible { color: var(--deep-green); }
+    .nav-cta { padding: 11px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); }
+
+    .hero { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 70px; padding: 91px 0 105px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--deep-green); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow::before { width: 23px; height: 1px; background: currentColor; content: ""; }
+    h1 { max-width: 650px; margin: 24px 0 22px; font-size: clamp(52px, 7.3vw, 88px); font-weight: 600; letter-spacing: -.075em; line-height: .99; }
+    h1 em { color: var(--deep-green); font-family: var(--serif); font-weight: 400; }
+    .intro { max-width: 510px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: white; font-size: 13px; font-weight: 700; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: var(--deep-green); }
+    .button.secondary { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button.secondary:hover { border-color: var(--deep-green); color: var(--deep-green); }
+    .arrow { font-size: 16px; line-height: 1; }
+
+    .visual { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .orb { position: absolute; width: 300px; height: 300px; border-radius: 50%; background: var(--green); opacity: .63; filter: blur(1px); }
+    .orbit { position: absolute; width: 375px; height: 375px; border: 1px solid #d5dacd; border-radius: 50%; }
+    .orbit::before, .orbit::after { position: absolute; width: 9px; height: 9px; border: 2px solid var(--deep-green); border-radius: 50%; background: var(--paper); content: ""; }
+    .orbit::before { top: 58px; right: 45px; }
+    .orbit::after { left: 19px; bottom: 116px; }
+    .app-card { position: relative; z-index: 1; width: min(310px, 82%); padding: 21px; border: 1px solid rgba(23, 35, 31, .09); border-radius: 25px; background: rgba(255, 254, 250, .88); box-shadow: 0 25px 70px rgba(34, 52, 43, .13); transform: rotate(3deg); backdrop-filter: blur(12px); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .13em; }
+    .status { width: 8px; height: 8px; border-radius: 50%; background: #61a97f; box-shadow: 0 0 0 4px #e6f4e9; }
+    .phone { width: 100%; height: 178px; margin: 20px 0 15px; padding: 16px; border-radius: 16px; background: #e9eee6; }
+    .phone-bar { width: 44px; height: 5px; margin: 0 auto 19px; border-radius: 9px; background: #bbc6b8; }
+    .phone-label { color: var(--deep-green); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+    .phone-title { margin: 8px 0 15px; font-family: var(--serif); font-size: 27px; letter-spacing: -.04em; }
+    .phone-lines { display: grid; gap: 7px; }
+    .phone-lines span { height: 6px; border-radius: 8px; background: #d3dbd0; }
+    .phone-lines span:first-child { width: 82%; }
+    .phone-lines span:last-child { width: 59%; }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; }
+    .card-bottom strong { font-size: 15px; letter-spacing: -.03em; }
+    .card-bottom small { color: var(--muted); font-size: 11px; }
+    .mini-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--green); font-weight: 800; }
+
+    .section { padding: 79px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 31px; }
+    .section-kicker { color: var(--deep-green); font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { margin: 12px 0 0; font-size: clamp(34px, 4vw, 48px); font-weight: 600; letter-spacing: -.06em; line-height: 1.05; }
+    .section-note { max-width: 350px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .work-card { min-height: 250px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 34px 38px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+    .work-label { color: var(--deep-green); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .work-card h3 { margin: 13px 0 9px; font-size: 25px; font-weight: 600; letter-spacing: -.045em; }
+    .work-card p { max-width: 520px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .work-icon { width: 90px; height: 90px; display: grid; place-items: center; border-radius: 27px; background: #edf2e8; color: var(--deep-green); font-family: var(--serif); font-size: 38px; }
+
+    .about-grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: 85px; align-items: start; }
+    .about-copy { max-width: 600px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .about-copy p { margin: 0 0 16px; }
+    .about-name { color: var(--ink); font-family: var(--serif); font-size: 25px; }
+    .footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 25px 0 34px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .footer a { color: var(--ink); font-weight: 700; text-decoration: none; }
+    :focus-visible { outline: 3px solid #77a857; outline-offset: 4px; }
+
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 36px, 560px); }
+      .topbar { height: 70px; }
+      nav { gap: 17px; }
+      nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 30px; padding: 67px 0 70px; }
+      h1 { font-size: clamp(55px, 14vw, 78px); }
+      .intro { font-size: 15px; }
+      .visual { min-height: 330px; }
+      .orb { width: 245px; height: 245px; }
+      .orbit { width: 315px; height: 315px; }
+      .app-card { width: min(290px, 82%); }
+      .section { padding: 61px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 16px; }
+      .work-card { min-height: 230px; padding: 27px 24px; }
+      .work-icon { width: 66px; height: 66px; border-radius: 20px; font-size: 30px; }
+      .about-grid { grid-template-columns: 1fr; gap: 22px; }
+      .footer { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home" aria-label="JCode Studios home"><span class="brand-mark" aria-hidden="true">J</span><span>JCode Studios</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="https://github.com/AREmojis66-zw-lab">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Independent Android app studio</div>
+        <h1>Ideas become<br><em>Android apps.</em></h1>
+        <p class="intro">Welcome to JCode Studios — the home of Tadiwanashe Nyamunderi’s work in Android app development. Thoughtful ideas, built for the devices we use every day.</p>
+        <div class="actions">
+          <a class="button" href="#work">Explore projects <span class="arrow" aria-hidden="true">↓</span></a>
+          <a class="button secondary" href="https://github.com/AREmojis66-zw-lab">Visit my GitHub <span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <div class="app-card">
+          <div class="card-top"><span>JCODE / STUDIO</span><span class="status"></span></div>
+          <div class="phone"><div class="phone-bar"></div><div class="phone-label">MADE FOR MOBILE</div><div class="phone-title">A little more<br>thoughtful.</div><div class="phone-lines"><span></span><span></span></div></div>
+          <div class="card-bottom"><div><strong>Good ideas, built.</strong><br><small>Android app development</small></div><span class="mini-mark">J</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="section-kicker">Selected work</div><h2>Projects, in progress.</h2></div>
+          <p class="section-note">This portfolio is just getting started. Public project links will appear here as they’re ready to share.</p>
+        </div>
+        <article class="work-card">
+          <div><div class="work-label">The next release</div><h3>Building what’s next</h3><p>JCode Studios is where ideas turn into Android apps. Check back soon for project details, demos, and source code.</p></div>
+          <div class="work-icon" aria-hidden="true">J.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about-grid">
+        <div><div class="section-kicker">A little about me</div><h2>Built with curiosity.<br>Made for people.</h2></div>
+        <div class="about-copy"><p class="about-name">I’m Tadiwanashe Nyamunderi.</p><p>I’m the creator behind JCode Studios. I’m interested in making useful, approachable Android apps and sharing the journey as each project takes shape.</p><p>Want to follow along or talk about a project? Find me on GitHub.</p><a class="button" href="https://github.com/AREmojis66-zw-lab">Say hello on GitHub <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span>© 2026 JCode Studios · Made with care.</span><a href="https://github.com/AREmojis66-zw-lab">GitHub profile ↗</a></footer>
+</body>
+</html>
